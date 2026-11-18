@@ -1,0 +1,449 @@
+// =============================================================================
+// This single document is the visual-regression surface for every theme in the
+// kit. It deliberately exercises every AsciiDoc feature that affects PDF output
+// for both paperback and digital use. If a theme renders this file cleanly, it
+// is ready to ship.
+// =============================================================================
+
+[colophon]
+= Colophon
+
+*The Asciidoctor Themekit Test Book*
+
+Copyright © 2026 Martin Fitzpatrick. All rights reserved.
+
+This is the colophon / copyright page. In a paperback it falls on the verso
+(left-hand) page immediately after the title page. It carries the edition,
+copyright notice, ISBN, and printing history.
+
+Edition 1.0, published {docdate}. +
+ISBN 000-0-0000000-0-0
+
+[dedication]
+= Dedication
+
+_For everyone who has ever fought with a page margin._
+
+[preface]
+= Preface
+
+This preface sits in the front matter, before the first numbered part. It uses a
+lead paragraph to open — note the larger, lighter styling a good theme applies to
+the first paragraph of a preface or chapter.
+
+[.lead]
+This is an explicitly marked lead paragraph. Themes typically render it at a
+larger size to draw the reader in. The body text that follows returns to the
+normal measure, leading, and justification configured by the theme.
+
+A second ordinary paragraph establishes the baseline body text. Good paperback
+themes justify body text, hyphenate, and control widows and orphans so that no
+single line is left stranded at the top or bottom of a page.
+
+// =============================================================================
+= Part One: Text and Structure
+
+This is a part-level introduction. In a book doctype, parts group chapters and
+may carry their own intro text like this on the part title page.
+
+== Headings and Sections
+
+This chapter exercises the section hierarchy. The document title is level 0, this
+chapter is level 1, and the sections below descend from there.
+
+=== Level 3 Section
+
+Body text under a level 3 heading.
+
+==== Level 4 Section
+
+Body text under a level 4 heading.
+
+===== Level 5 Section
+
+Body text under a level 5 heading.
+
+====== Level 6 Section
+
+Body text under a level 6 heading — the deepest level Asciidoctor renders.
+
+== Inline Formatting
+
+This paragraph demonstrates inline text: *bold*, _italic_, *_bold italic_*,
+`monospace`, `*bold monospace*`, ^superscript^, ~subscript~, [.underline]#underline#,
+[.line-through]#strikethrough#, and [.small]#smaller text#. You can also mark
+text as [.big]#bigger#.
+
+Smart typography: curved "double quotes", 'single quotes', an em-dash---like
+this, an en-dash (0--9), an ellipsis... and the (C), (R), and (TM) symbols. A
+hard line break can be forced with a trailing backslash +
+like this.
+
+Highlighting works with a role: [.aqua-background]#highlighted span# (themes may
+define custom role colors). Replacements and special characters: &amp;, &lt;,
+&gt;, and literal Unicode: café, naïve, Москва, Ελληνικά, ∑, →, ∞, †, •.
+
+NOTE: Scripts beyond the bundled fonts' coverage — CJK, emoji, and many symbols —
+require adding a fallback font to the theme's `font: catalog:` so missing glyphs
+don't render as empty boxes.
+
+[.text-center]
+This paragraph is center-aligned via a role.
+
+== Links, Cross References, and Footnotes
+
+Visit the https://asciidoctor.org[Asciidoctor website] or mail
+mailto:martin@mfitzp.com[the author]. A bare URL: https://docs.asciidoctor.org.
+
+Cross-reference another section: see <<Tables>> and <<Admonitions>>. You can also
+link to the <<_level_3_section,level 3 section>> by its anchor.
+
+Footnotes anchor ideas to the page.footnote:[This is a footnote. Paperback themes
+render footnotes at the bottom of the page or collect them as endnotes.] A named
+footnote can be reused.footnote:reuse[A reusable footnote definition.] And here it
+is again.footnote:reuse[]
+
+== Lists
+
+Unordered, with nesting:
+
+* First item
+* Second item
+** Nested second level
+*** Nested third level
+* Third item
+
+Ordered, with nesting and mixed numbering:
+
+. Step one
+. Step two
+.. Sub-step a
+.. Sub-step b
+... Deeper
+. Step three
+
+A description list:
+
+CPU:: The brain of the computer.
+RAM:: Volatile working memory.
+Disk::
+  Persistent storage.
+  Can be spinning or solid-state.
+
+A question-and-answer list:
+
+[qanda]
+What is AsciiDoc?::
+  A lightweight markup language for writing structured documents.
+Why PDF?::
+  Because paperbacks and print-ready files demand it.
+
+A checklist:
+
+* [x] Write the test document
+* [x] Scaffold the themes
+* [ ] Sell a million copies
+
+== Quotes, Verses, and Sidebars
+
+[quote,Donald Knuth,The Art of Computer Programming]
+____
+Premature optimization is the root of all evil.
+____
+
+A short inline quote: "`Typography is the craft of endowing human language with a
+durable visual form.`" -- Robert Bringhurst
+
+[verse,Robert Frost,The Road Not Taken]
+____
+Two roads diverged in a yellow wood,
+And sorry I could not travel both
+And be one traveler, long I stood
+____
+
+[.epigraph]
+[quote,Beatrice Warde]
+____
+Type well used is invisible as type.
+____
+
+****
+This is a *sidebar*. It draws the reader's attention to supplementary material
+without interrupting the main flow. Paperback themes usually give sidebars a
+tinted background or a ruled border.
+****
+
+// =============================================================================
+= Part Two: Blocks, Code, and Tables
+
+== Admonitions
+
+NOTE: This is a note admonition. With `:icons: font` a themed icon appears.
+
+TIP: This is a tip. Themes control the icon, color, and label.
+
+IMPORTANT: This is an important admonition.
+
+WARNING: This is a warning admonition.
+
+CAUTION: This is a caution admonition.
+
+An admonition can also be a block, carrying multiple paragraphs and nested
+content:
+
+[NOTE]
+====
+This note contains several blocks.
+
+* Including a list,
+* and more.
+
+[source,ruby]
+----
+puts "even code"
+----
+====
+
+== Example and Open Blocks
+
+.An example block with a title
+====
+Example blocks group related content and are numbered and captioned ("Example 1").
+They are useful for worked examples and exercises.
+====
+
+.A collapsible block (digital PDF)
+[%collapsible]
+====
+Collapsible blocks are interactive in PDF viewers that support it; in print they
+render expanded.
+====
+
+--
+This is an open block. It groups content without any special styling and is handy
+as a generic container or when assigning a role.
+--
+
+== Source Code and Listings
+
+Inline code reference: call `render()` before `flush()`.
+
+A source block with syntax highlighting, a title, and callouts:
+
+.A Ruby class with callouts
+[source,ruby,linenums]
+----
+require "asciidoctor-pdf" # <1>
+
+class ThemeBuilder
+  def initialize(name)
+    @name = name            # <2>
+  end
+
+  def build
+    puts "Building #{@name}" # <3>
+  end
+end
+----
+<1> Load the converter.
+<2> Store the theme name.
+<3> String interpolation in action.
+
+A plain literal block (no highlighting):
+
+....
+$ make build THEME=classic
+Rendered out/classic.pdf
+....
+
+A listing block with a very long line to test horizontal wrapping behaviour in
+the theme:
+
+[source,text]
+----
+This is an intentionally long line of text designed to exceed the printable width of a 6 by 9 inch page so that the theme's code-block wrapping or overflow behaviour can be verified without ambiguity.
+----
+
+== Tables
+
+[%header,cols="1,2,^1,>1"]
+.A table with header, alignment, and column widths
+|===
+| Key | Description | Centered | Right
+
+| trim
+| The physical page size of the book
+| 6×9
+| Yes
+
+| gutter
+| Extra inner margin for binding
+| 0.5in
+| Yes
+
+| bleed
+| Ink past the trim edge
+| 0.125in
+| No
+|===
+
+A table with a footer row, spans, and striping:
+
+[%header%footer,cols="1,1,1",stripes=even]
+|===
+| Region | Q1 | Q2
+
+| North | 100 | 120
+| South | 90  | 110
+2+| Combined East/West | 250
+| West  | 80  | 95
+
+| Total | 270 | 325
+|===
+
+A table with a nested table and an AsciiDoc cell:
+
+[cols="1a,1"]
+|===
+| Nested content | Notes
+
+a|
+Rich cell content:
+
+* a list
+* `code`
+
+[cols="1,1"]
+!===
+! A ! B
+! 1 ! 2
+!===
+
+| The `a` modifier enables full AsciiDoc in a cell.
+|===
+
+An autowidth, borderless table for a clean data presentation:
+
+[%autowidth,frame=none,grid=rows]
+|===
+| Font | Role
+
+| Noto Serif | Body text
+| Noto Sans | Headings
+| Mono | Code
+|===
+
+// =============================================================================
+= Part Three: Images, Math, and Page Flow
+
+== Images
+
+A block image with a caption (a numbered, captioned figure):
+
+.A placeholder figure rendered from SVG
+image::figure.svg[A sample figure,360,align=center]
+
+Inline images sit in the text flow, like this icon image:sample-icon.svg[,18,18]
+right here, mid-sentence.
+
+A scaled image constrained to the page width:
+
+image::figure.svg[pdfwidth=80%,align=center]
+
+== Mathematics (STEM)
+
+NOTE: Math rendering requires the optional `asciidoctor-mathematical` gem (native
+dependencies). Without it, the expressions below pass through as raw source. This
+section exists so themes that target technical books can be tested once that gem
+is installed.
+
+Inline math renders with latexmath: the mass-energy relation is latexmath:[E = mc^2].
+
+A display equation:
+
+[stem]
+++++
+\int_{a}^{b} f(x)\,dx = F(b) - F(a)
+++++
+
+An AsciiMath example: asciimath:[sum_(i=1)^n i^3=((n(n+1))/2)^2].
+
+== UI Macros (digital documentation)
+
+Press kbd:[Ctrl+S] to save, or kbd:[F11] for fullscreen. Click the
+btn:[Submit] button. Select menu:File[Export > PDF] from the menu.
+
+== Page Breaks and Thematic Breaks
+
+A thematic break (horizontal rule) separates scenes or sections:
+
+'''
+
+The text continues after the break. Below, an explicit page break forces the
+following content onto a new page — essential for controlling chapter and scene
+layout in paperbacks.
+
+<<<
+
+This paragraph begins a fresh page. Paperback themes should start new chapters on
+a recto (right-hand) page; this is controlled in the theme and the extended
+converter.
+
+== Keep-Together and Long Flow
+
+The following long passage exists to push content across a page boundary so that
+widow and orphan control, running headers, running footers, and page numbering
+can all be observed in action.
+
+****
+Sidebars and other blocks should ideally not break awkwardly across pages. A
+well-built theme sets `block-anchor-top` and keeps captions attached to their
+content.
+****
+
+// Repeated filler to guarantee a multi-page spread.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+culpa qui officia deserunt mollit anim id est laborum.
+
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam
+voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+
+Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur,
+adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et
+dolore magnam aliquam quaerat voluptatem.
+
+// =============================================================================
+[appendix]
+= A Sample Appendix
+
+Appendices appear after the main parts, labelled "Appendix A", "Appendix B", and
+so on. They carry supplementary reference material.
+
+A term worth indexing appears here.(((typography,kerning))) So does another
+concept.(((page geometry)))
+
+[glossary]
+= Glossary
+
+[glossary]
+bleed:: Printing that extends beyond the trimmed edge of the page.
+gutter:: The inner margin of a page, allowing for the binding.
+recto:: A right-hand page in an open book; always odd-numbered.
+verso:: A left-hand page in an open book; always even-numbered.
+
+[bibliography]
+= Bibliography
+
+* [[[bringhurst]]] Robert Bringhurst. _The Elements of Typographic Style_.
+  Hartley & Marks, 2004.
+* [[[knuth]]] Donald Knuth. _The Art of Computer Programming_. Addison-Wesley,
+  1997.
+
+[index]
+= Index

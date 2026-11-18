@@ -1,0 +1,172 @@
+# Classic — a traditional serif book theme for Asciidoctor PDF
+# =============================================================================
+# Target: 6in x 9in US trade paperback interior (also fine as a digital PDF).
+# Mood:   understated, literary. Serif body, serif small-caps headings, a single
+#         warm gold accent, justified text, generous leading.
+# Fonts:  built-in defaults only (Noto Serif + M+ 1mn). To ship a custom face,
+#         drop the .ttf files in fonts/ and add a `font: catalog:` block.
+#
+# Reference: https://docs.asciidoctor.org/pdf-converter/latest/theme/
+# =============================================================================
+extends: default
+
+# --- Palette (reused via variable references) --------------------------------
+# Define once, reference everywhere with $name.
+brand:
+  ink: "1b1b1b"
+  accent: "9a7d2e"       # warm gold
+  muted: "6f6f6f"
+  rule: "d8d2c4"
+
+# --- Page geometry (6x9, binding-aware margins) ------------------------------
+page:
+  size: [6in, 9in]
+  margin: [0.75in, 0.625in, 0.75in, 0.625in]
+  margin-inner: 0.875in
+  margin-outer: 0.625in
+
+# --- Base typography ---------------------------------------------------------
+base:
+  font-family: Noto Serif
+  font-size: 10.5
+  line-height: 1.5
+  font-color: $brand-ink
+  text-align: justify
+
+# Hyphenate for tidy justified paragraphs (requires the `hyphen` gem at render
+# time; harmless if absent).
+base-hyphens: en
+
+# --- Headings: serif small-caps, gold accent ---------------------------------
+heading:
+  font-family: Noto Serif
+  font-color: $brand-ink
+  font-style: bold
+  line-height: 1.2
+  margin-top: 16
+  margin-bottom: 8
+  h1-font-size: 22
+  h2-font-size: 17
+  h3-font-size: 13
+  h4-font-size: 11.5
+  h5-font-size: 10.5
+  h6-font-size: 10
+
+# --- Links -------------------------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings ---------------------------------------------------------
+code:
+  font-family: M+ 1mn
+  font-size: 8.5
+  line-height: 1.3
+  background-color: "f6f4ee"
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 3
+  padding: [7, 9, 7, 9]
+
+codespan:
+  font-family: M+ 1mn
+  font-color: "5a4a1e"
+
+# --- Block quotes, verses, sidebars ------------------------------------------
+quote:
+  font-size: 10.5
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-accent
+  border-width: [0, 0, 0, 3]
+  padding: [0, 12, 0, 14]
+
+sidebar:
+  background-color: "f6f4ee"
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 3
+  padding: [12, 14, 12, 14]
+
+# --- Admonitions -------------------------------------------------------------
+admonition:
+  column-rule-color: $brand-accent
+  label:
+    text-transform: uppercase
+    font-color: $brand-accent
+    font-style: bold
+
+# --- Tables ------------------------------------------------------------------
+table:
+  border-color: $brand-rule
+  border-width: 0.5
+  head:
+    background-color: "efe9db"
+    font-style: bold
+  body:
+    stripe-background-color: "faf8f2"
+  foot:
+    background-color: "efe9db"
+
+# --- Captions (figures, tables, examples) ------------------------------------
+caption:
+  font-size: 9
+  font-color: $brand-muted
+  font-style: italic
+
+# --- Table of contents -------------------------------------------------------
+toc:
+  font-color: $brand-ink
+  dot-leader:
+    content: ". "
+    font-color: $brand-rule
+  h1-font-style: bold
+
+# --- Running content (headers / footers) -------------------------------------
+# Page numbers on the outer edge of the footer; titles in the header.
+running-content:
+  start-at: toc
+
+header:
+  height: 0.6in
+  font-size: 8
+  font-color: $brand-muted
+  border-width: 0
+  recto:
+    right:
+      content: "{chapter-title}"
+  verso:
+    left:
+      content: "{document-title}"
+
+footer:
+  height: 0.6in
+  font-size: 8.5
+  font-color: $brand-muted
+  recto:
+    right:
+      content: "{page-number}"
+  verso:
+    left:
+      content: "{page-number}"
+
+# --- Title page --------------------------------------------------------------
+title-page:
+  align: center
+  logo:
+    top: 20%
+  title:
+    font-size: 30
+    font-color: $brand-ink
+    line-height: 1.1
+    margin-top: 48
+  subtitle:
+    font-size: 15
+    font-color: $brand-accent
+    font-style: italic
+  authors:
+    font-size: 12
+    font-color: $brand-muted
+    margin-top: 12
+  revision:
+    font-size: 9
+    font-color: $brand-muted

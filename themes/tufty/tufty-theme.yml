@@ -1,0 +1,225 @@
+# Tufty — an airy, scholarly, margin-rich theme for Asciidoctor PDF
+# =============================================================================
+# Inspired by Edward Tufte's book designs: a humanist serif
+# (Tufte's own ET Book), ragged-right text, a wide outer margin, a faint cream
+# page, and understated hierarchy. Calm and generous.
+#
+# Target: 6in x 9in paperback + digital PDF (essays / scholarly / reference).
+# Fonts (bundled, TTF): ET Book (body + headings). Code uses the built-in M+ 1mn.
+#
+# IMPORTANT — sidenotes: Tufte's signature margin notes CANNOT be reproduced
+# natively (Asciidoctor PDF has no sidenote/margin-note mechanism). Footnotes
+# render at the foot of the page instead; the wide outer margin preserves the
+# airy Tufte feel. See README.
+#
+# Colors are quoted bare-hex strings (an unquoted #abc is a YAML comment).
+# =============================================================================
+extends: default
+
+# --- Palette -----------------------------------------------------------------
+brand:
+  ink: '111111'
+  accent: '7a1f1f'       # muted oxblood — links only, used sparingly
+  muted: '6b6b6b'
+  rule: 'cfcabb'
+  paper: 'fffff8'        # faint Tufte cream (screen theme; KDP forces white)
+  code-bg: 'f3f1ea'
+
+# --- Font catalog ------------------------------------------------------------
+font:
+  catalog:
+    merge: false
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+    # ET Book has no bold-italic; map it to italic (bold+italic is rare here).
+    ET Book:
+      normal: ETBook-Roman.ttf
+      italic: ETBook-Italic.ttf
+      bold: ETBook-Bold.ttf
+      bold_italic: ETBook-Italic.ttf
+    # Built-in monospace for code + callout digits.
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks: [M+ 1p Fallback, Noto Emoji]
+
+# --- Page geometry: wide OUTER margin (the Tufte signature) -------------------
+page:
+  size: [6in, 9in]
+  background-color: $brand-paper
+  margin: [0.8in, 1.25in, 0.8in, 0.65in]
+  margin-inner: 0.65in
+  margin-outer: 1.25in
+
+# --- Base typography: ET Book, ragged-right, generous leading ----------------
+base:
+  font-family: ET Book
+  font-size: 11.5
+  line-height: 1.5
+  font-color: $brand-ink
+  text-align: left
+
+# --- Headings: ET Book, understated (not heavy) ------------------------------
+heading:
+  font-family: ET Book
+  font-color: $brand-ink
+  font-style: normal
+  line-height: 1.2
+  margin-top: 18
+  margin-bottom: 7
+  h1-font-size: 22
+  h1-font-style: bold
+  h2-font-size: 17
+  h2-font-style: italic
+  h3-font-size: 14
+  h3-font-style: italic
+  h4-font-size: 12.5
+  h4-font-style: italic
+
+# --- Links (the only color) --------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings (quiet) -------------------------------------------------
+code:
+  font-family: M+ 1mn
+  font-size: 9
+  line-height: 1.35
+  background-color: transparent   # outline only — no fill to clash with the page
+  border-color: $brand-rule
+  border-width: 0.5
+  padding: [7, 9, 7, 9]
+codespan:
+  font-family: M+ 1mn
+  font-color: $brand-ink
+# Keyboard keys (kbd macro): outline only, no filled-key background.
+kbd:
+  font-family: M+ 1mn
+  background-color: ~
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 2
+
+# menu:File[Export > PDF] separator: the default caret is U+203A (›), which ET
+# Book doesn't have — instead of falling back cleanly it substitutes an
+# unrelated glyph ("ffl"). A plain ">" exists in every font, so use that.
+menu:
+  caret-content: ' > '
+
+# --- Footnotes (stand in for sidenotes) --------------------------------------
+footnotes:
+  font-size: 8.5
+  font-color: $brand-muted
+
+# --- Block quotes & sidebars (minimal) ---------------------------------------
+quote:
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-rule
+  border-width: [0, 0, 0, 1.5]
+  padding: [0, 12, 0, 14]
+sidebar:
+  background-color: transparent   # outline only
+  border-color: $brand-rule
+  border-width: 0.5
+  padding: [11, 13, 11, 13]
+
+# --- Example blocks: outline only, no fill -----------------------------------
+example:
+  background-color: transparent
+  border-color: $brand-rule
+  border-width: 0.5
+  padding: [10, 12, 10, 12]
+
+# --- Admonitions: no box; a vertical rule between the label and the text ------
+admonition:
+  background-color: transparent
+  border-width: 0                 # no surrounding box
+  column-rule-color: $brand-rule
+  column-rule-width: 1            # vertical rule between label column and content
+  padding: [9, 13, 9, 13]
+  label:
+    font-color: $brand-ink
+    text-transform: uppercase
+    text-align: right             # labels hug the vertical rule
+    font-size: 9.5                # a touch larger than the original 8, not body-size
+    font-style: bold
+    min-width: 64                 # all labels as wide as "IMPORTANT" (tidy rule)
+    # Red labels for the two "danger" admonitions (per-type cascade).
+    warning:
+      font-color: 'bf3b1e'
+    caution:
+      font-color: 'bf3b1e'
+
+# --- Tables: HORIZONTAL rules only (Tufte) — no vertical lines, no fills -------
+# Booktabs-style (Tufte): thick top & bottom rules + a medium under-header rule,
+# all in the text colour. NO row or column lines.
+table:
+  background-color: transparent
+  grid-width: [0, 0]                # no row or column lines
+  border-color: $brand-ink          # frame rules in the text colour
+  border-width: [1.5, 0, 1.5, 0]    # [top, right, bottom, left] — thick top + bottom
+  head:
+    background-color: transparent
+    font-style: bold
+    border-bottom-width: 1          # under-header rule (medium)
+    border-bottom-color: $brand-ink
+  foot:
+    background-color: transparent
+  body:
+    stripe-background-color: transparent
+
+# --- Captions (small, set apart) ---------------------------------------------
+caption:
+  font-size: 9.5
+  font-color: $brand-muted
+  font-style: italic
+
+# --- Running header (Tufte): folio + chapter title (small caps) in the TOP -----
+# OUTSIDE corner — "14  CHAPTER TITLE" top-left on verso, mirrored top-right on
+# recto. Nothing in the footer.
+running-content:
+  start-at: toc
+header:
+  height: 0.75in
+  font-family: ET Book
+  font-size: 8
+  font-color: $brand-muted
+  text-transform: uppercase        # small-caps-ish
+  title-style: basic               # chapter title WITHOUT its number (Tufte)
+  recto:
+    right:
+      content: '{chapter-title}{nbsp}{nbsp}{nbsp}{page-number}'
+  verso:
+    left:
+      content: '{page-number}{nbsp}{nbsp}{nbsp}{chapter-title}'
+footer:
+  # Folio lives in the header; clear the default footer slots + any rule.
+  border-width: 0
+  recto:
+    right:
+      content: ~
+    center:
+      content: ~
+  verso:
+    left:
+      content: ~
+    center:
+      content: ~
+
+# --- Title page --------------------------------------------------------------
+title-page:
+  align: left
+  title:
+    font-size: 30
+    font-color: $brand-ink
+    margin-top: 48
+  subtitle:
+    font-size: 16
+    font-style: italic
+    font-color: $brand-muted
+  authors:
+    font-size: 12.5
+    font-color: $brand-muted

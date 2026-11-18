@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="648" viewBox="0 0 432 648">
+  <!-- Placeholder cover — replace with real artwork in this theme's style.
+       Dimensions match a 6in x 9in trim at 72dpi; adjust if your theme uses
+       a different page size. -->
+  <rect width="432" height="648" fill="#eeeeee"/>
+  <rect x="24" y="24" width="384" height="600" fill="none" stroke="#999999" stroke-width="2" stroke-dasharray="6,6"/>
+  <text x="216" y="310" fill="#333333" font-family="sans-serif" font-size="28" font-weight="bold" text-anchor="middle">__THEME_NAME__</text>
+  <text x="216" y="344" fill="#666666" font-family="sans-serif" font-size="16" text-anchor="middle">Placeholder cover — replace me</text>
+  <text x="216" y="600" fill="#999999" font-family="sans-serif" font-size="16" text-anchor="middle">Your Name</text>
+</svg>

@@ -1,0 +1,31 @@
+# Tufty (KDP / print) — paperback-interior variant of the Tufty theme
+# =============================================================================
+# Forces pure-black text on a WHITE page (Tufty's screen theme uses a cream
+# page, which must not go to KDP's print pipeline). Keeps Tufty's signature wide
+# outer margin — just tuned for a print gutter — rather than the generic KDP
+# margins, so the airy Tufte layout survives in print.
+# Later entries override earlier.
+#
+# Build it in prepress mode:  make kdp THEME=tufty
+# =============================================================================
+extends:
+  - tufty
+  - default-for-print
+
+# Pure black body text (must be quoted for YAML to see a hex string, not integer 0).
+base:
+  font-color: '000000'
+
+# White page (override Tufty's cream), keep the wide outer margin for print.
+# Thicker books may need bigger inner margins.
+page:
+  background-color: 'ffffff'
+  margin: [0.8in, 1.1in, 0.8in, 0.9in]
+  margin-inner: 0.9in
+  margin-outer: 1.1in
+
+footer:
+  height: $base_line_height_length * 3
+
+title-page:
+  background-color: 'ffffff'

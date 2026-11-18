@@ -1,0 +1,101 @@
+# __THEME_NAME__ theme for Asciidoctor PDF
+# =============================================================================
+# This is a documented skeleton. It `extends` the built-in default theme, so you
+# only need to set the keys you want to change. Delete anything you don't use.
+#
+# Reference: https://docs.asciidoctor.org/pdf-converter/latest/theme/
+# Key list:  https://docs.asciidoctor.org/pdf-converter/latest/theme/keys/
+#
+# Notes:
+#   - Underscores and hyphens are interchangeable in keys (font_size == font-size).
+#   - Bare numbers are points (pt). Use in/cm/mm/px/pc suffixes for other units.
+#   - Colors are hex strings ("ffffff") or CMYK arrays. $base-font-color etc. are
+#     variable references to values defined elsewhere in the theme.
+# =============================================================================
+extends: default
+
+# --- Page geometry (6x9 paperback) ------------------------------------------
+page:
+  size: [6in, 9in]
+  # Asymmetric margins: larger inner (binding) edge. recto/verso flips these.
+  margin: [0.75in, 0.75in, 0.75in, 0.75in]
+  margin-inner: 0.875in
+  margin-outer: 0.625in
+  # For print-ready PDFs with full-bleed art, set bleed and enable crop marks
+  # via the CLI (-a pdf-page-layout, etc.). Left off by default.
+
+# --- Base typography ---------------------------------------------------------
+base:
+  font-family: Noto Serif      # a bundled default font; swap for a custom one
+  font-size: 10.5
+  line-height: 1.45
+  font-color: "222222"
+  text-align: justify          # justified body text reads as "book-like"
+
+# --- Headings ----------------------------------------------------------------
+# NOTE: the built-in default theme bundles only two families: "Noto Serif" and
+# "M+ 1mn" (monospace). To use a sans or any other face, add it to a `font:
+# catalog:` block (see fonts/.gitkeep) and reference it here.
+heading:
+  font-family: Noto Serif
+  font-color: "1b2a4a"
+  font-style: bold
+  line-height: 1.2
+  h1-font-size: 24
+  h2-font-size: 18
+  h3-font-size: 14
+  h4-font-size: 12
+
+# --- Links, code, lists ------------------------------------------------------
+link:
+  font-color: "3a5a9a"
+
+code:
+  font-family: M+ 1mn          # the bundled monospace family
+  font-size: 9
+  background-color: "f4f1ea"
+  border-color: "dddddd"
+  padding: [6, 8, 6, 8]
+
+# --- Admonitions -------------------------------------------------------------
+admonition:
+  column-rule-color: "c9a227"
+  label:
+    text-transform: uppercase
+
+# --- Running header / footer -------------------------------------------------
+# Page numbers live in the footer; chapter/book title in the header. {chapter-title}
+# and {document-title} are available attribute references.
+running-content:
+  start-at: toc
+
+header:
+  height: 0.6in
+  font-size: 8
+  recto:
+    right:
+      content: "{chapter-title}"
+  verso:
+    left:
+      content: "{document-title}"
+
+footer:
+  height: 0.6in
+  font-size: 8
+  recto:
+    right:
+      content: "{page-number}"
+  verso:
+    left:
+      content: "{page-number}"
+
+# --- Title page --------------------------------------------------------------
+title-page:
+  align: center
+  title:
+    font-size: 30
+    font-color: "1b2a4a"
+  subtitle:
+    font-size: 16
+  authors:
+    font-color: "555555"

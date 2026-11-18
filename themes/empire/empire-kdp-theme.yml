@@ -1,0 +1,31 @@
+# empire (KDP / print) — paperback-interior variant
+# =============================================================================
+# Forces pure-black body text on a white page for Amazon KDP's print pipeline
+# (tinted/near-black text prints smudgy and hard to read on paper).
+#
+# `extends` chains your `empire` theme then the bundled `default-for-print`.
+# Later entries override earlier. Build it in prepress mode:  make kdp THEME=empire
+# =============================================================================
+extends:
+  - empire
+  - default-for-print
+
+# Pure black body text (must be quoted for YAML to see a hex string, not integer 0).
+base:
+  font-color: '000000'
+
+# White page (override Empire's cream — print must be white) + KDP margins
+# (0.25in min top/bottom/outer, 0.375in inner gutter).
+# Thicker books may need bigger inner margins.
+page:
+  background-color: 'ffffff'
+  margin: [0.75in, 0.75in, 0.75in, 0.75in]
+  margin-inner: 0.9in
+  margin-outer: 0.455in
+
+footer:
+  height: $base_line_height_length * 3
+
+# White title-page background.
+title-page:
+  background-color: 'ffffff'

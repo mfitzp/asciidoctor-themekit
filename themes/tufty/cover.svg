@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="648" viewBox="0 0 432 648">
+  <rect width="432" height="648" fill="#fffff8"/>
+
+  <!-- author, italic, upper-left (Tufte) -->
+  <text x="54" y="120" fill="#111111" font-family="ET Book" font-style="italic" font-size="20">Martin Fitzpatrick</text>
+
+  <!-- large, quiet serif title -->
+  <text x="54" y="300" fill="#111111" font-family="ET Book" font-size="40">The Asciidoctor</text>
+  <text x="54" y="348" fill="#111111" font-family="ET Book" font-size="40">Themekit</text>
+  <text x="54" y="392" fill="#555555" font-family="ET Book" font-style="italic" font-size="20">A Complete Feature Reference</text>
+
+  <!-- small-caps edition label -->
+  <text x="54" y="430" fill="#111111" font-family="ET Book" font-size="13"
+        letter-spacing="3">FIRST&#160;&#160;EDITION</text>
+
+  <!-- a tiny sparkline (Tufte's signature) -->
+  <polyline points="54,520 78,512 102,524 126,500 150,516 174,486 198,508 222,478 246,498 270,470"
+            fill="none" stroke="#7a1f1f" stroke-width="1.25"/>
+  <circle cx="270" cy="470" r="2.6" fill="#7a1f1f"/>
+
+  <!-- imprint -->
+  <text x="54" y="600" fill="#555555" font-family="ET Book" font-style="italic" font-size="16">Graphics-minded Press</text>
+</svg>

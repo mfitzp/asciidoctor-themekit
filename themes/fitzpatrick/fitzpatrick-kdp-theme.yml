@@ -1,0 +1,34 @@
+# Fitzpatrick (KDP / print) — paperback-interior variant of the Fitzpatrick theme
+# =============================================================================
+# Builds on the screen theme but forces pure-black body text on a white page,
+# which is what Amazon KDP's print pipeline needs — tinted/near-black text comes
+# out smudgy and hard to read on paper.
+#
+# `extends` chains two parents: our own `fitzpatrick` theme, then the bundled
+# `default-for-print` (grayscale links, print-friendly tweaks).
+# Later entries override earlier.
+#
+# Build it in prepress mode:  make kdp THEME=fitzpatrick
+# (adds -a media=prepress -a rouge-style=bw)
+# =============================================================================
+extends:
+  - fitzpatrick
+  - default-for-print
+
+# Pure black body text (must be quoted for YAML to see a hex string, not integer 0).
+base:
+  font-color: '000000'
+
+# KDP paperback minimum margins (no bleed): 0.25in top/bottom/outer,
+# 0.375in inner (gutter). Thicker books may need bigger inner margins.
+page:
+  margin: [0.75in, 0.75in, 0.75in, 0.75in]
+  margin-inner: 0.9in
+  margin-outer: 0.455in
+
+footer:
+  height: $base_line_height_length * 3
+
+# White title-page background.
+title-page:
+  background-color: 'ffffff'

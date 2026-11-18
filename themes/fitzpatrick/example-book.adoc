@@ -1,0 +1,32 @@
+// Starter book for the Fitzpatrick theme.
+//
+// Rename this file (e.g. to book.adoc), update the title/author/date below,
+// and start writing — the attributes here are the ones this theme needs to
+// look right. See README.md in this folder for build instructions.
+= Your Book Title
+Your Name <you@example.com>
+v1.0, 2026-01-01
+:doctype: book
+:lang: en
+:sectnums:
+:sectnumlevels: 3
+:toc:
+:toclevels: 3
+:icons: font
+:source-highlighter: rouge
+:rouge-style: github
+:experimental:
+:stem: latexmath
+:front-cover-image: image:cover.svg[]
+:sectanchors:
+:xrefstyle: short
+// Disable the chapter signifier so the big chapter-number opener shows just
+// the numeral ("1") instead of "Chapter 1" — this is the look the theme is
+// designed around; without it, longer chapter titles can wrap awkwardly.
+:!chapter-signifier:
+
+== Chapter One
+
+This is the first paragraph of your book. Replace this placeholder text with
+your own content — this heading will render using Fitzpatrick's chapter-opening
+style.

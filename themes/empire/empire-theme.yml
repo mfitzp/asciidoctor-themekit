@@ -1,0 +1,231 @@
+# Empire — a classic literary theme for Asciidoctor PDF
+# =============================================================================
+# Inspired by Tschichold's Penguin Composition Rules: rigorous,
+# understated, timeless. A single elegant oldstyle serif throughout, a centered
+# classic title page, careful hierarchy, hairline rules, and a restrained nod to
+# the Penguin orange.
+#
+# Target: 6in x 9in paperback + digital PDF (literary / general trade).
+# Fonts (bundled, TTF): Gentium Book Plus (body + headings). Code uses the
+#                       built-in M+ 1mn (literary books rarely need a code face).
+#
+# Colors are quoted bare-hex strings (an unquoted #abc is a YAML comment).
+# NOTE: true drop caps are not implemented (Asciidoctor PDF has no native dropcap;
+# it would need a fragile paragraph-level extension). The classic feel comes from
+# the serif, the centered title page, and the hairline chapter rules instead.
+# =============================================================================
+extends: default
+
+# --- Palette -----------------------------------------------------------------
+# Penguin literary = monochrome and understated: near-black ink, muted greys,
+# no coloured accents.
+brand:
+  ink: '1a1a1a'
+  accent: '555555'       # muted grey (links only; no bright accent)
+  muted: '777777'        # letter-spaced small caps, subtitles, folios
+  rule: 'cfcabb'
+  code-bg: 'ece4d2'      # warm deeper cream (code, sidebars) — not cool grey
+  code-accent: 'bf3b1e'  # brighter warm red — inline code + source callouts
+
+# --- Font catalog ------------------------------------------------------------
+font:
+  catalog:
+    merge: false
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+    Gentium Book Plus:
+      normal: GentiumBookPlus-Regular.ttf
+      italic: GentiumBookPlus-Italic.ttf
+      bold: GentiumBookPlus-Bold.ttf
+      bold_italic: GentiumBookPlus-BoldItalic.ttf
+    # Built-in monospace (code + callout digits). No bundled code face.
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks: [M+ 1p Fallback, Noto Emoji]
+
+# --- Page geometry (6x9, generous classic margins) ---------------------------
+# Soft warm-cream page for a vintage, literary paper feel (screen theme only;
+# the KDP/print variant forces white).
+page:
+  size: [6in, 9in]
+  background-color: 'faf7f0'   # barely-there warm off-white (nearly paper)
+  margin: [0.8in, 0.75in, 0.8in, 0.75in]
+  margin-inner: 0.95in
+  margin-outer: 0.65in
+
+# --- Base typography ---------------------------------------------------------
+base:
+  font-family: Gentium Book Plus
+  font-size: 11
+  line-height: 1.5
+  font-color: $brand-ink
+  text-align: justify
+
+# --- Headings: understated literary section titles ---------------------------
+# Chapter/part titles are composed by extensions.rb (centred, regular weight).
+# Section headings (h2+) are quiet: regular italic serif, left-aligned.
+heading:
+  font-family: Gentium Book Plus
+  font-color: $brand-ink
+  font-style: italic
+  line-height: 1.2
+  margin-top: 18
+  margin-bottom: 7
+  h1-font-size: 22
+  h2-font-size: 15
+  h3-font-size: 13
+  h4-font-size: 12
+  h2-font-style: bold
+  h2-font-color: $brand-ink
+
+# --- Links -------------------------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings ---------------------------------------------------------
+code:
+  font-family: M+ 1mn
+  font-size: 9
+  line-height: 1.35
+  background-color: transparent   # outline only, no fill (traditional print)
+  border-color: $brand-rule
+  border-width: 0.5
+  padding: [7, 9, 7, 9]
+codespan:
+  font-family: M+ 1mn
+  font-color: $brand-code-accent
+# Keyboard keys (kbd macro): outline only, no filled-key background.
+kbd:
+  font-family: M+ 1mn
+  background-color: ~
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 2
+# Source-callout numbers (conums) — same colour as inline code for consistency
+# (Asciidoctor's default conum colour is a different red).
+conum:
+  font-color: $brand-code-accent
+
+# --- Block quotes: a literary set-off (italic, hairline rule) ----------------
+quote:
+  font-size: 11
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-accent
+  border-width: [0, 0, 0, 2]
+  padding: [0, 14, 0, 16]
+
+# --- Admonitions: understated (hairline, small-caps-ish label) ---------------
+admonition:
+  background-color: transparent   # no fill
+  border-width: 0                 # no surrounding box
+  column-rule-color: $brand-rule
+  column-rule-width: 1            # vertical rule between label column and content
+  padding: [9, 13, 9, 13]
+  label:
+    font-color: $brand-ink
+    font-size: $base_font_size     # match the admonition body (was too small)
+    font-style: bold
+    text-transform: uppercase
+    text-align: right              # labels hug the vertical rule
+    min-width: 72                  # all labels as wide as "IMPORTANT" (tidy rule)
+    # Red labels for the two "danger" admonitions (per-type cascade).
+    warning:
+      font-color: $brand-code-accent
+    caution:
+      font-color: $brand-code-accent
+
+# --- Sidebars ----------------------------------------------------------------
+sidebar:
+  background-color: transparent   # outline only, no fill
+  border-color: $brand-rule
+  border-width: 0.5
+  padding: [12, 14, 12, 14]
+
+# --- Example blocks: let the cream page show through (no white box) ----------
+example:
+  background-color: transparent
+  border-color: $brand-rule
+  border-width: 0.5
+  padding: [10, 12, 10, 12]
+
+# --- Tables: outline grid only (no cell fills, no stripes) --------------------
+table:
+  background-color: transparent
+  border-color: $brand-rule
+  border-width: 0.5
+  grid-color: $brand-rule
+  head:
+    background-color: transparent
+    font-style: bold
+  foot:
+    background-color: transparent
+  body:
+    stripe-background-color: transparent
+
+# --- Captions ----------------------------------------------------------------
+caption:
+  font-size: 9.5
+  font-color: $brand-muted
+  font-style: italic
+
+# --- Running header / footer (centered folios, classic) ----------------------
+running-content:
+  start-at: toc
+# Centered folios + centered running heads. The side slots are cleared (~) so
+# they don't duplicate the default theme's right/left page number.
+header:
+  height: 0.6in
+  font-size: 8.5
+  font-color: $brand-muted
+  font-style: italic
+  recto:
+    left:
+      content: ~
+    right:
+      content: ~
+    center:
+      content: '{chapter-title}'
+  verso:
+    left:
+      content: ~
+    right:
+      content: ~
+    center:
+      content: '{document-title}'
+footer:
+  height: 0.6in
+  font-size: 9
+  font-color: $brand-muted
+  recto:
+    left:
+      content: ~
+    right:
+      content: ~
+    center:
+      content: '{page-number}'
+  verso:
+    left:
+      content: ~
+    right:
+      content: ~
+    center:
+      content: '{page-number}'
+
+# --- Title page (centered, classic) ------------------------------------------
+title-page:
+  align: center
+  title:
+    font-size: 28
+    font-color: $brand-ink
+    margin-top: 54
+  subtitle:
+    font-size: 15
+    font-color: $brand-accent
+    font-style: italic
+  authors:
+    font-size: 12.5
+    font-color: $brand-muted

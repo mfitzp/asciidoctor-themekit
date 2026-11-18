@@ -1,0 +1,32 @@
+// Starter book for the Tufty theme.
+//
+// Rename this file (e.g. to book.adoc), update the title/author/date below,
+// and start writing — the attributes here are the ones this theme needs to
+// look right. See README.md in this folder for build instructions.
+= Your Book Title
+Your Name <you@example.com>
+v1.0, 2026-01-01
+:doctype: book
+:lang: en
+:sectnums:
+:sectnumlevels: 3
+:toc:
+:toclevels: 3
+// Tufty uses TEXT admonition labels (no :icons: font) and unhighlighted,
+// monochrome code (no :source-highlighter:) — both keep the quiet Tufte look
+// and avoid coloured fills/backgrounds clashing with the paper.
+:experimental:
+:stem: latexmath
+:front-cover-image: image:cover.svg[]
+:sectanchors:
+:xrefstyle: short
+// Disable the chapter signifier so the running header and chapter openers
+// show just the number/title, not "Chapter N" — the quiet Tufte look is
+// designed around this.
+:!chapter-signifier:
+
+== Chapter One
+
+This is the first paragraph of your book. Replace this placeholder text with
+your own content — this heading will render using Tufty's chapter-opening
+style.

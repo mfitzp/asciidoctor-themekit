@@ -1,0 +1,13 @@
+# Generated output
+out/
+*.pdf
+
+# Ruby / Bundler
+.bundle/
+vendor/bundle/
+# Gemfile.lock is committed: WSL (rbenv 3.2.3) is the canonical build environment.
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,194 @@
+# Rally — a clean technical-reference theme for Asciidoctor PDF
+# =============================================================================
+# Inspired by the classic O'Reilly "animal book" interior:
+# a refined serif body, humanist-sans bold headings, a cool steel-blue accent,
+# tidy tinted code, and clear running heads. Authoritative and uncluttered.
+#
+# Target: 6in x 9in paperback + digital PDF (technical reference).
+# Fonts (bundled, TTF): PT Serif (body), Source Sans 3 (headings/UI),
+#                       IBM Plex Mono (code). See fonts/.
+#
+# (The woodcut animal cover is per-book art, not part of the theme.)
+# Colors are quoted bare-hex strings (an unquoted #abc is a YAML comment).
+# =============================================================================
+extends: default
+
+# --- Palette -----------------------------------------------------------------
+brand:
+  ink: '1b1b1b'
+  accent: '2c6e9b'       # steel blue (links, rules, admonition labels)
+  muted: '5f6b73'
+  rule: 'd5dadf'
+  code-bg: 'f2f4f6'
+
+# --- Font catalog ------------------------------------------------------------
+font:
+  catalog:
+    merge: false
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+    PT Serif:
+      normal: PTSerif-Regular.ttf
+      italic: PTSerif-Italic.ttf
+      bold: PTSerif-Bold.ttf
+      bold_italic: PTSerif-BoldItalic.ttf
+    Source Sans 3:
+      normal: SourceSans3-Regular.ttf
+      italic: SourceSans3-It.ttf
+      bold: SourceSans3-Bold.ttf
+      bold_italic: SourceSans3-BoldIt.ttf
+    IBM Plex Mono:
+      normal: IBMPlexMono-Regular.ttf
+      italic: IBMPlexMono-Italic.ttf
+      bold: IBMPlexMono-Bold.ttf
+      bold_italic: IBMPlexMono-BoldItalic.ttf
+    # M+ 1mn carries the circled digits used for source-callout numbers (conums).
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks: [M+ 1p Fallback, Noto Emoji]
+
+# --- Page geometry (6x9, binding-aware) --------------------------------------
+page:
+  size: [6in, 9in]
+  margin: [0.75in, 0.7in, 0.75in, 0.7in]
+  margin-inner: 0.9in
+  margin-outer: 0.6in
+
+# --- Base typography ---------------------------------------------------------
+base:
+  font-family: PT Serif
+  font-size: 10
+  line-height: 1.45
+  font-color: $brand-ink
+  text-align: justify
+
+# --- Headings: Source Sans 3, dark (O'Reilly-style restraint) -----------------
+heading:
+  font-family: Source Sans 3
+  font-color: $brand-ink
+  font-style: bold
+  line-height: 1.2
+  margin-top: 16
+  margin-bottom: 7
+  h1-font-size: 22
+  h2-font-size: 16
+  h3-font-size: 13
+  h4-font-size: 11.5
+
+# --- Links -------------------------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings ---------------------------------------------------------
+code:
+  font-family: IBM Plex Mono
+  font-size: 8.5
+  line-height: 1.35
+  background-color: $brand-code-bg
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 2
+  padding: [7, 9, 7, 9]
+codespan:
+  font-family: IBM Plex Mono
+  font-color: '21506f'
+
+# --- Admonitions: accent rule + sans label -----------------------------------
+admonition:
+  background-color: 'eef3f6'
+  border-color: $brand-rule
+  border-width: 0.5
+  column-rule-color: $brand-accent
+  column-rule-width: 2
+  padding: [8, 12, 8, 12]
+  label:
+    font-family: Source Sans 3
+    font-color: $brand-accent
+    font-style: bold
+    text-transform: uppercase
+
+# --- Block quotes & sidebars -------------------------------------------------
+quote:
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-accent
+  border-width: [0, 0, 0, 3]
+  padding: [0, 12, 0, 14]
+sidebar:
+  background-color: $brand-code-bg
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 2
+  padding: [11, 13, 11, 13]
+  title:
+    font-family: Source Sans 3
+    font-color: $brand-accent
+
+# --- Tables ------------------------------------------------------------------
+table:
+  border-color: $brand-rule
+  border-width: 0.5
+  head:
+    background-color: 'e4ebf0'
+    font-family: Source Sans 3
+    font-style: bold
+  body:
+    stripe-background-color: 'f6f8fa'
+
+# --- Captions ----------------------------------------------------------------
+caption:
+  font-family: Source Sans 3
+  font-size: 8.5
+  font-color: $brand-muted
+  font-style: italic
+
+# --- Running header / footer -------------------------------------------------
+running-content:
+  start-at: toc
+header:
+  height: 0.6in
+  font-family: Source Sans 3
+  font-size: 8
+  font-color: $brand-muted
+  recto:
+    right:
+      content: '{chapter-title}'
+  verso:
+    left:
+      content: '{document-title}'
+footer:
+  height: 0.6in
+  font-family: Source Sans 3
+  font-size: 8.5
+  font-color: $brand-muted
+  recto:
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: '{page-number}'
+
+# --- Title page --------------------------------------------------------------
+# Title page is laid out by extensions.rb (right-aligned, O'Reilly-style); these
+# just set the per-element fonts it pulls via theme_font.
+title-page:
+  align: right
+  title:
+    font-family: Source Sans 3
+    font-size: 30
+    font-color: $brand-ink
+    line-height: 1.05
+  subtitle:
+    font-family: PT Serif
+    font-size: 16
+    font-color: $brand-muted
+    font-style: italic
+    line-height: 1.1
+  authors:
+    font-family: PT Serif
+    font-size: 13
+    font-color: $brand-ink
+    font-style: italic

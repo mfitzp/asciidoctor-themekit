@@ -1,0 +1,22 @@
+= The Asciidoctor Themekit Test Book: A Complete Feature Reference
+Martin Fitzpatrick <martin@mfitzp.com>
+v1.0, 2026-11-02
+// Pragma test variant — uses the theme's own cover (themes/pragma/cover.svg).
+:doctype: book
+:lang: en
+:sectnums:
+:sectnumlevels: 3
+:toc:
+:toclevels: 3
+:icons: font
+:source-highlighter: rouge
+:rouge-style: github
+:experimental:
+:stem: latexmath
+:imagesdir: images
+:front-cover-image: image:../../themes/pragma/cover.svg[]
+// Index + bibliography need these when present:
+:sectanchors:
+:xrefstyle: short
+
+include::body.adoc[]

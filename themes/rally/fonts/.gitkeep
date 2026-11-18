@@ -1,0 +1,3 @@
+# Place custom font files (.ttf) for this theme here, then register them in the
+# theme YAML under `font: catalog:`. See:
+# https://docs.asciidoctor.org/pdf-converter/latest/theme/font/

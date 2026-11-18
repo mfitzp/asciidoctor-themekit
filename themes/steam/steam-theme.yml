@@ -1,0 +1,198 @@
+# Steam — an industrial maker/hacker theme for Asciidoctor PDF
+# =============================================================================
+# Inspired by the No Starch Press house style: a sturdy serif
+# body, bold CONDENSED headings, a single strong industrial accent, and heavy,
+# confident code. Utilitarian with character.
+#
+# Target: 6in x 9in paperback + digital PDF (technical / maker).
+# Fonts (bundled, TTF): Spectral (body), Barlow Condensed (headings/UI),
+#                       Space Mono (code). See fonts/.
+#
+# Colors are quoted bare-hex strings (an unquoted #abc is a YAML comment).
+# =============================================================================
+extends: default
+
+# --- Palette -----------------------------------------------------------------
+brand:
+  ink: '1a1a1a'
+  accent: 'd4571f'       # burnt orange (rules, labels, chapter openers)
+  muted: '6a6a6a'
+  rule: 'd8d4cf'
+  code-bg: 'f4f2ef'
+
+# --- Font catalog ------------------------------------------------------------
+font:
+  catalog:
+    merge: false
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+    Spectral:
+      normal: Spectral-Regular.ttf
+      italic: Spectral-Italic.ttf
+      bold: Spectral-Bold.ttf
+      bold_italic: Spectral-BoldItalic.ttf
+    Barlow Condensed:
+      normal: BarlowCondensed-Regular.ttf
+      italic: BarlowCondensed-Italic.ttf
+      bold: BarlowCondensed-Bold.ttf
+      bold_italic: BarlowCondensed-BoldItalic.ttf
+    # Heavy wide black grotesque for the giant chapter numbers / PART labels and
+    # the uppercase chapter titles (single weight -> map all styles).
+    Archivo Black:
+      normal: ArchivoBlack-Regular.ttf
+      italic: ArchivoBlack-Regular.ttf
+      bold: ArchivoBlack-Regular.ttf
+      bold_italic: ArchivoBlack-Regular.ttf
+    Space Mono:
+      normal: SpaceMono-Regular.ttf
+      italic: SpaceMono-Italic.ttf
+      bold: SpaceMono-Bold.ttf
+      bold_italic: SpaceMono-BoldItalic.ttf
+    # M+ 1mn carries the circled digits used for source-callout numbers (conums).
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks: [M+ 1p Fallback, Noto Emoji]
+
+# --- Page geometry (6x9, binding-aware) --------------------------------------
+page:
+  size: [6in, 9in]
+  margin: [0.75in, 0.7in, 0.75in, 0.7in]
+  margin-inner: 0.9in
+  margin-outer: 0.6in
+
+# --- Base typography ---------------------------------------------------------
+base:
+  font-family: Spectral
+  font-size: 10.5
+  line-height: 1.45
+  font-color: $brand-ink
+  text-align: justify
+
+# --- Headings: Barlow Condensed, bold, tight ---------------------------------
+heading:
+  font-family: Barlow Condensed
+  font-color: $brand-ink
+  font-style: bold
+  line-height: 1.1
+  margin-top: 16
+  margin-bottom: 6
+  h1-font-size: 28
+  h2-font-size: 21
+  h3-font-size: 16
+  h4-font-size: 13
+
+# --- Links -------------------------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings ---------------------------------------------------------
+code:
+  font-family: Space Mono
+  font-size: 8
+  line-height: 1.4
+  background-color: $brand-code-bg
+  border-color: $brand-ink
+  border-width: [0, 0, 0, 2.5]   # heavy left rule — industrial
+  padding: [7, 10, 7, 10]
+codespan:
+  font-family: Space Mono
+  font-color: 'a2430f'
+
+# --- Admonitions: strong accent bar + condensed uppercase label --------------
+admonition:
+  background-color: 'f6efe9'
+  border-color: $brand-rule
+  border-width: 0.5
+  column-rule-color: $brand-accent
+  column-rule-width: 3
+  padding: [8, 12, 8, 12]
+  label:
+    font-family: Barlow Condensed
+    font-color: $brand-accent
+    font-style: bold
+    text-transform: uppercase
+
+# --- Block quotes & sidebars -------------------------------------------------
+quote:
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-accent
+  border-width: [0, 0, 0, 3]
+  padding: [0, 12, 0, 14]
+sidebar:
+  background-color: $brand-code-bg
+  border-color: $brand-ink
+  border-width: [0, 0, 0, 3]
+  padding: [11, 13, 11, 13]
+  title:
+    font-family: Barlow Condensed
+    font-color: $brand-accent
+    text-transform: uppercase
+
+# --- Tables ------------------------------------------------------------------
+table:
+  border-color: $brand-rule
+  border-width: 0.5
+  head:
+    background-color: '2a2a2a'
+    font-family: Barlow Condensed
+    font-color: 'ffffff'
+    font-style: bold
+  body:
+    stripe-background-color: 'f6f4f1'
+
+# --- Captions ----------------------------------------------------------------
+caption:
+  font-family: Barlow Condensed
+  font-size: 9.5
+  font-color: $brand-muted
+  text-transform: uppercase
+
+# --- Running header / footer -------------------------------------------------
+running-content:
+  start-at: toc
+header:
+  height: 0.6in
+  font-family: Barlow Condensed
+  font-size: 9
+  font-color: $brand-muted
+  text-transform: uppercase
+  recto:
+    right:
+      content: '{chapter-title}'
+  verso:
+    left:
+      content: '{document-title}'
+footer:
+  height: 0.6in
+  font-family: Barlow Condensed
+  font-size: 10
+  font-color: $brand-muted
+  recto:
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: '{page-number}'
+
+# --- Title page --------------------------------------------------------------
+title-page:
+  align: center
+  title:
+    font-family: Barlow Condensed
+    font-size: 36
+    font-color: $brand-ink
+    text-transform: uppercase
+    margin-top: 36
+  subtitle:
+    font-family: Barlow Condensed
+    font-size: 16
+    font-color: $brand-accent
+    text-transform: uppercase
+  authors:
+    font-family: Spectral
+    font-size: 12
+    font-color: $brand-muted

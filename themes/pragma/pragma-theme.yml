@@ -1,0 +1,205 @@
+# Pragma — a practical developer-book theme for Asciidoctor PDF
+# =============================================================================
+# Inspired by the Pragmatic Bookshelf house style: a sturdy,
+# readable serif body, plain sans headings, prominent code, and tip/note boxes.
+# No-nonsense and utilitarian, with a single muted brick-red accent.
+#
+# Target: 6in x 9in paperback + digital PDF (technical).
+# Fonts (bundled, TTF): Cardo (tall serif — titles & headings), Source Serif 4
+#                       (body), Inter (captions/UI/running), JetBrains Mono (code).
+#
+# Colors are quoted bare-hex strings (an unquoted #abc is a YAML comment).
+# Reference: https://docs.asciidoctor.org/pdf-converter/latest/theme/
+# =============================================================================
+extends: default
+
+# --- Palette -----------------------------------------------------------------
+brand:
+  ink: '1a1a1a'
+  accent: 'a8322d'       # muted brick red (headings, rules, tip labels)
+  muted: '6b6b6b'
+  rule: 'd9d9d9'
+  code-bg: 'f4f4f4'
+
+# --- Font catalog ------------------------------------------------------------
+# merge:false replaces the default catalog, so the bundled M+ families (used for
+# callout numbers / fallbacks) are re-declared alongside the custom faces.
+font:
+  catalog:
+    merge: false
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+    Source Serif 4:
+      normal: SourceSerif4-Regular.ttf
+      italic: SourceSerif4-It.ttf
+      bold: SourceSerif4-Bold.ttf
+      bold_italic: SourceSerif4-BoldIt.ttf
+    # Tall, small-x-height humanist serif (Bembo-ish) for titles & headings —
+    # the "tall serif" look of the Pragmatic Programmer. No bold-italic cut, so
+    # bold_italic maps to italic.
+    Cardo:
+      normal: Cardo-Regular.ttf
+      italic: Cardo-Italic.ttf
+      bold: Cardo-Bold.ttf
+      bold_italic: Cardo-Italic.ttf
+    Inter:
+      normal: Inter-Regular.ttf
+      italic: Inter-Italic.ttf
+      bold: Inter-Bold.ttf
+      bold_italic: Inter-BoldItalic.ttf
+    JetBrains Mono:
+      normal: JetBrainsMono-Regular.ttf
+      italic: JetBrainsMono-Italic.ttf
+      bold: JetBrainsMono-Bold.ttf
+      bold_italic: JetBrainsMono-BoldItalic.ttf
+    # M+ 1mn carries the circled digits used for source-callout numbers (conums).
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks: [M+ 1p Fallback, Noto Emoji]
+
+# --- Page geometry (6x9, binding-aware) --------------------------------------
+page:
+  size: [6in, 9in]
+  margin: [0.75in, 0.7in, 0.75in, 0.7in]
+  margin-inner: 0.9in
+  margin-outer: 0.6in
+
+# --- Base typography ---------------------------------------------------------
+base:
+  font-family: Source Serif 4
+  font-size: 10.5
+  line-height: 1.45
+  font-color: $brand-ink
+  text-align: justify
+
+# --- Headings: large roman SERIF (the Pragmatic Bookshelf signature) ----------
+# Big, light-weight serif headings; chapter openers get a gray rule that runs to
+# the right margin (drawn in extensions.rb).
+heading:
+  font-family: Cardo
+  font-color: $brand-ink
+  font-style: normal
+  line-height: 1.0
+  margin-top: 20
+  margin-bottom: 10
+  h1-font-size: 32
+  h2-font-size: 20
+  h3-font-size: 15.5
+  h4-font-size: 13
+
+# --- Links -------------------------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings ---------------------------------------------------------
+code:
+  font-family: JetBrains Mono
+  font-size: 8.5
+  line-height: 1.35
+  background-color: $brand-code-bg
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 2
+  padding: [7, 9, 7, 9]
+codespan:
+  font-family: JetBrains Mono
+  font-color: '7a241f'
+
+# --- Admonitions: Pragmatic-style tip boxes ----------------------------------
+# Accent left rule + uppercase Inter label; light fill.
+admonition:
+  background-color: 'f7f3f2'
+  border-color: $brand-rule
+  border-width: 0.5
+  column-rule-color: $brand-accent
+  column-rule-width: 2
+  padding: [8, 12, 8, 12]
+  label:
+    font-family: Inter
+    font-color: $brand-accent
+    font-style: bold
+    text-transform: uppercase
+
+# --- Block quotes & sidebars -------------------------------------------------
+quote:
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-accent
+  border-width: [0, 0, 0, 3]
+  padding: [0, 12, 0, 14]
+sidebar:
+  background-color: $brand-code-bg
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 2
+  padding: [11, 13, 11, 13]
+  title:
+    font-family: Inter
+    font-color: $brand-accent
+
+# --- Tables ------------------------------------------------------------------
+table:
+  border-color: $brand-rule
+  border-width: 0.5
+  head:
+    background-color: 'efe9e8'
+    font-family: Inter
+    font-style: bold
+  body:
+    stripe-background-color: 'faf8f8'
+
+# --- Captions ----------------------------------------------------------------
+caption:
+  font-family: Inter
+  font-size: 8.5
+  font-color: $brand-muted
+  font-style: italic
+
+# --- Running header / footer -------------------------------------------------
+running-content:
+  start-at: toc
+header:
+  height: 0.6in
+  font-family: Inter
+  font-size: 8
+  font-color: $brand-muted
+  recto:
+    right:
+      content: '{chapter-title}'
+  verso:
+    left:
+      content: '{document-title}'
+footer:
+  height: 0.6in
+  font-family: Inter
+  font-size: 8.5
+  font-color: $brand-muted
+  recto:
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: '{page-number}'
+
+# --- Title page --------------------------------------------------------------
+title-page:
+  align: center
+  title:
+    font-family: Cardo
+    font-size: 36
+    font-color: $brand-ink
+    line-height: 1.0
+    margin-top: 48
+  subtitle:
+    font-family: Cardo
+    font-size: 18
+    font-color: $brand-muted
+    font-style: italic
+    line-height: 1.05
+  authors:
+    font-family: Source Serif 4
+    font-size: 12
+    font-color: $brand-muted

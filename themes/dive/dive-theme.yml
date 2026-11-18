@@ -1,0 +1,207 @@
+# Dive — a loud, playful, visual learning theme for Asciidoctor PDF
+# =============================================================================
+# Inspired by O'Reilly's Head First series: informal and
+# conversational, with a friendly sans body, chunky rounded display headings,
+# HANDWRITTEN captions/labels, and big tinted callout boxes.
+#
+# Target: 6in x 9in paperback + digital PDF (approachable / tutorial).
+# Fonts (bundled, TTF): Lato (body), Permanent Marker (marker-pen headings),
+#                       Luckiest Guy (chunky title), Patrick Hand (handwritten
+#                       captions/labels), Space Mono (code). See fonts/.
+#
+# (Scribbled arrows, speech bubbles and photo collages aren't replicable in
+# Asciidoctor PDF; but we can do font mix + casual block styling.)
+# =============================================================================
+extends: default
+
+# --- Palette -----------------------------------------------------------------
+brand:
+  ink: '232323'
+  accent: '14938c'       # bright teal (headings, rules, labels)
+  warm: 'ef7d26'         # warm orange (secondary highlights)
+  muted: '6a6a6a'
+  rule: 'd7d2cc'
+  tint: 'eef7f6'         # pale teal fill for boxes
+  code-bg: 'f4f3f1'
+
+# --- Font catalog ------------------------------------------------------------
+font:
+  catalog:
+    merge: false
+    M+ 1p Fallback: GEM_FONTS_DIR/mplus1p-regular-fallback.ttf
+    Noto Emoji: GEM_FONTS_DIR/notoemoji-subset.ttf
+    Lato:
+      normal: Lato-Regular.ttf
+      italic: Lato-Italic.ttf
+      bold: Lato-Bold.ttf
+      bold_italic: Lato-BoldItalic.ttf
+    # Marker-pen face for headings/section titles (single weight -> map all styles).
+    Permanent Marker:
+      normal: PermanentMarker-Regular.ttf
+      italic: PermanentMarker-Regular.ttf
+      bold: PermanentMarker-Regular.ttf
+      bold_italic: PermanentMarker-Regular.ttf
+    # Chunky, extra-playful face for the title page (single weight).
+    Luckiest Guy:
+      normal: LuckiestGuy-Regular.ttf
+      italic: LuckiestGuy-Regular.ttf
+      bold: LuckiestGuy-Regular.ttf
+      bold_italic: LuckiestGuy-Regular.ttf
+    # Patrick Hand ships a single weight — map every style to it so any
+    # italic/bold request (e.g. a bold admonition label) works too.
+    Patrick Hand:
+      normal: PatrickHand-Regular.ttf
+      italic: PatrickHand-Regular.ttf
+      bold: PatrickHand-Regular.ttf
+      bold_italic: PatrickHand-Regular.ttf
+    Space Mono:
+      normal: SpaceMono-Regular.ttf
+      italic: SpaceMono-Italic.ttf
+      bold: SpaceMono-Bold.ttf
+      bold_italic: SpaceMono-BoldItalic.ttf
+    # M+ 1mn carries the circled digits used for source-callout numbers (conums).
+    M+ 1mn:
+      normal: GEM_FONTS_DIR/mplus1mn-regular-subset.ttf
+      bold: GEM_FONTS_DIR/mplus1mn-bold-subset.ttf
+      italic: GEM_FONTS_DIR/mplus1mn-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/mplus1mn-bold_italic-subset.ttf
+  fallbacks: [M+ 1p Fallback, Noto Emoji]
+
+# --- Page geometry (6x9) -----------------------------------------------------
+page:
+  size: [6in, 9in]
+  margin: [0.75in, 0.7in, 0.75in, 0.7in]
+  margin-inner: 0.9in
+  margin-outer: 0.6in
+
+# --- Base typography: friendly sans, ragged-right (casual) -------------------
+base:
+  font-family: Lato
+  font-size: 10.5
+  line-height: 1.5
+  font-color: $brand-ink
+  text-align: left
+
+# --- Headings: marker-pen (Permanent Marker), teal ---------------------------
+# Marker face is heavy, so sizes set a touch smaller than for normal sans.
+heading:
+  font-family: Permanent Marker
+  font-color: $brand-accent
+  line-height: 1.2
+  margin-top: 18
+  margin-bottom: 8
+  h1-font-size: 23
+  h2-font-size: 17
+  h3-font-size: 14
+  h4-font-size: 12.5
+
+# --- Links -------------------------------------------------------------------
+link:
+  font-color: $brand-accent
+
+# --- Code / listings ---------------------------------------------------------
+code:
+  font-family: Space Mono
+  font-size: 8
+  line-height: 1.4
+  background-color: $brand-code-bg
+  border-color: $brand-rule
+  border-width: 0.5
+  border-radius: 4
+  padding: [8, 10, 8, 10]
+codespan:
+  font-family: Space Mono
+  font-color: '0f6f6a'
+
+# --- Admonitions: big rounded tinted boxes, handwritten labels ---------------
+admonition:
+  background-color: $brand-tint
+  border-color: $brand-accent
+  border-width: 0.75
+  border-radius: 6
+  column-rule-color: $brand-accent
+  column-rule-width: 0
+  padding: [10, 13, 10, 13]
+  label:
+    font-family: Patrick Hand
+    font-color: $brand-accent
+    text-transform: uppercase
+
+# --- Block quotes & sidebars -------------------------------------------------
+quote:
+  font-color: $brand-muted
+  font-style: italic
+  border-color: $brand-warm
+  border-width: [0, 0, 0, 3]
+  padding: [0, 12, 0, 14]
+sidebar:
+  background-color: 'fdf1e7'       # warm pale fill
+  border-color: $brand-warm
+  border-width: 0.75
+  border-radius: 6
+  padding: [12, 14, 12, 14]
+  title:
+    font-family: Permanent Marker
+    font-color: $brand-warm
+
+# --- Tables ------------------------------------------------------------------
+table:
+  border-color: $brand-rule
+  border-width: 0.5
+  head:
+    background-color: $brand-tint
+    font-family: Lato
+    font-color: $brand-accent
+    font-style: bold
+  body:
+    stripe-background-color: 'f7faf9'
+
+# --- Captions: handwritten (very Head First) ---------------------------------
+caption:
+  font-family: Patrick Hand
+  font-size: 11
+  font-color: $brand-muted
+
+# --- Running header / footer -------------------------------------------------
+running-content:
+  start-at: toc
+header:
+  height: 0.6in
+  font-family: Lato
+  font-size: 8.5
+  font-color: $brand-muted
+  recto:
+    right:
+      content: '{chapter-title}'
+  verso:
+    left:
+      content: '{document-title}'
+footer:
+  height: 0.6in
+  font-family: Lato
+  font-size: 10
+  font-color: $brand-accent
+  recto:
+    right:
+      content: '{page-number}'
+  verso:
+    left:
+      content: '{page-number}'
+
+# --- Title page --------------------------------------------------------------
+title-page:
+  align: center
+  title:
+    font-family: Luckiest Guy
+    font-size: 27
+    font-color: $brand-accent
+    margin-top: 44
+    line-height: 1.1
+  subtitle:
+    font-family: Patrick Hand
+    font-size: 17
+    font-color: $brand-warm
+  authors:
+    font-family: Lato
+    font-size: 12
+    font-color: $brand-muted
