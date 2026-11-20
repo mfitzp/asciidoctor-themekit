@@ -179,6 +179,28 @@ Use this for any doc-level attribute that should vary by theme — `rouge-style`
 > unquoted `#1b2a4a` is a YAML comment (the value becomes null) and an all-digit
 > value like `000000` parses as the integer 0. Quote them.
 
+## KDP margin calculator
+
+Amazon KDP rejects a paperback if its inside (gutter) margin is below a
+minimum that scales with final page count — but changing the margin reflows
+the text, which changes the page count, which can shift which bracket you're
+in. `scripts/kdp_margins.rb` looks up KDP's current minimums locally so you
+can iterate without a render → upload → reject → re-render round trip:
+
+```sh
+ruby scripts/kdp_margins.rb --pages 240
+ruby scripts/kdp_margins.rb --pages 240 --trim 6x9 --paper cream --bleed
+ruby scripts/kdp_margins.rb --pages 240 --buffer 0.0625   # add a safety margin
+ruby scripts/kdp_margins.rb --pages 240 --json            # machine-readable
+```
+
+It prints the minimum inside/outside margins, a ready-to-paste `page:` block
+for a `<theme>-kdp-theme.yml`, and (as a bonus, since paper type affects this
+instead of the margin) the spine width and full cover size. The gutter
+margin itself depends only on page count, not paper weight — paper type only
+changes the spine width and the max page count KDP allows for a trim size.
+Run `ruby scripts/kdp_margins.rb --help` for all options.
+
 ## Packaging for distribution
 
 `make package THEME=<name>` produces `out/<name>.zip` containing the theme folder,

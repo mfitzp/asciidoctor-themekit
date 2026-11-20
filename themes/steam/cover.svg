@@ -2,15 +2,15 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg width="100%" height="100%" viewBox="0 0 432 648" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;">
     <rect x="0" y="0" width="432" height="648" style="fill:rgb(255,228,117);"/>
+    <g transform="matrix(0.748106,0,0,0.748106,105.644,157.896)">
+        <rect x="340" y="560" width="66.835" height="66.835"/>
+    </g>
     <rect x="-60" y="-10" width="540" height="295" style="fill:rgb(255,247,214);"/>
     <g transform="matrix(1,0,0,2.5,0,135)">
         <rect x="0" y="54" width="432" height="12"/>
     </g>
     <g transform="matrix(1,0,0,1,7.56613,10.4339)">
         <path d="M226.868,271.566L190,271.566C190,261.385 198.253,253.132 208.434,253.132C218.615,253.132 226.868,261.385 226.868,271.566Z"/>
-    </g>
-    <g transform="matrix(1,0,0,1,0,-10)">
-        <circle cx="380" cy="610" r="30"/>
     </g>
     <g>
         <g transform="matrix(1.15056,0,0,1.15056,124.884,86.4714)">
