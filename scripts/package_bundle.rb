@@ -8,7 +8,9 @@
 # Produces out/asciidoctor-themekit-bundle.zip containing every real theme
 # folder (excluding the _template scaffold) nested under its own name — same
 # contents as each theme's individual `make package` zip, including rendered
-# previews — plus themes/README.md and themes/Makefile at the bundle root.
+# previews — plus themes/README.md, themes/Makefile, and kdp_margins.rb at
+# the bundle root. kdp_margins.rb is bundle-only (not in individual theme
+# zips) since it's a cross-theme tool, not tied to any one theme.
 #
 # Expects every theme's out/<name>.pdf and out/<name>-kdp.pdf to already
 # exist — the Makefile's `bundle` target builds all of them first
@@ -35,6 +37,7 @@ Zip::File.open(zip_path, create: true) do |zip|
   # Bundle-root files, not nested under any theme.
   zip.add("README.md", File.join(ROOT, "themes", "README.md"))
   zip.add("Makefile", File.join(ROOT, "themes", "Makefile"))
+  zip.add("kdp_margins.rb", File.join(ROOT, "scripts", "kdp_margins.rb"))
 end
 
 puts "Packaged #{zip_path} (#{themes.size} themes: #{themes.join(', ')})"

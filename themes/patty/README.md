@@ -1,4 +1,4 @@
-# Fitzpatrick
+# Patty
 
 > Martin Fitzpatrick's custom book theme — a light, elegant serif layout with
 > large right-aligned chapter-number openers and tinted, Montserrat-set
@@ -25,10 +25,3 @@ make kdp          # print proof -> example-book-kdp.pdf (prepress, color)
 make kdp-gray     # same, flattened to true grayscale (needs Ghostscript)
 ```
 
-## Notes
-
-- Colors are quoted bare-hex strings (e.g. `'5985a6'`). Do **not** prefix with
-  `#` — an unquoted `#abc123` is a YAML comment and the value silently becomes
-  null.
-- Only the `.ttf` fonts are registered; the `.otf` copies and the unused
-  `SourceCodePro-Light*` weights can be removed to slim the distributable zip.

@@ -9,7 +9,7 @@ This folder contains eight paperback/digital book themes for [Asciidoctor PDF](h
 * **Empire** - Centered, literary, monochrome, inspired by Penguin Classics books.
 * **Tufty** - Minimal, wide margins, clean serif and paper, inspired by Edward Tufte.
 * **Dive** - Playful, hand-drawn energy, inspired by Head First O'Reilly books.
-* **Fitzpatrick** - Large chapter headers, classic serif, inspired by my own books.
+* **Patty** - Large chapter headers, classic serif, inspired by my own books.
 
 
 ## Requirements
@@ -82,7 +82,7 @@ gs -sOutputFile=book-kdp-gray.pdf -sDEVICE=pdfwrite \
 Most themes work out of the box with AsciiDoc defaults. Some rely on specific
 document attributes to look right. If required these attributes are set in the theme's `example-book.adoc`:
 
-- **Fitzpatrick, Tufty** — `:!chapter-signifier:`. Without it, the big
+- **Patty, Tufty** — `:!chapter-signifier:`. Without it, the big
   chapter-number opener shows "Chapter 1" instead of just "1", and longer
   titles can wrap awkwardly into the number.
 - **Empire, Tufty** — no `:source-highlighter:` and no `:icons: font`. Both
@@ -98,6 +98,25 @@ style. This is a placeholder, and not tied to your document title
 (it won't update automatically). Use it as a reference for what's
 possible, then replace `:front-cover-image:` in your book with your
 own artwork.
+
+## KDP margin calculator
+
+Amazon KDP rejects a paperback if its inside (gutter) margin is below a
+minimum that scales with final page count — but widening the margin reflows
+your text, changing the page count, which can shift which minimum applies.
+`kdp_margins.rb` (in this folder) looks up KDP's current minimums locally so
+you can iterate without a render → upload → reject → re-render round trip:
+
+```sh
+ruby kdp_margins.rb --pages 240
+ruby kdp_margins.rb --pages 240 --trim 6x9 --paper cream --bleed
+ruby kdp_margins.rb --pages 240 --buffer 0.0625   # add a safety margin
+```
+
+It prints the minimum inside/outside margins and a ready-to-paste `page:`
+block for your theme's `-kdp-theme.yml`, plus (since paper type affects this
+instead) the spine width and full cover size. Run `ruby kdp_margins.rb --help`
+for all options.
 
 ## Font licensing
 

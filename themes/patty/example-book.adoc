@@ -1,4 +1,4 @@
-// Starter book for the Fitzpatrick theme.
+// Starter book for the Patty theme.
 //
 // Rename this file (e.g. to book.adoc), update the title/author/date below,
 // and start writing — the attributes here are the ones this theme needs to
@@ -28,5 +28,5 @@ v1.0, 2026-01-01
 == Chapter One
 
 This is the first paragraph of your book. Replace this placeholder text with
-your own content — this heading will render using Fitzpatrick's chapter-opening
+your own content — this heading will render using Patty's chapter-opening
 style.

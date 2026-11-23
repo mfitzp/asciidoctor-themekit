@@ -1,18 +1,18 @@
-# Fitzpatrick (KDP / print) — paperback-interior variant of the Fitzpatrick theme
+# Patty (KDP / print) — paperback-interior variant of the Patty theme
 # =============================================================================
 # Builds on the screen theme but forces pure-black body text on a white page,
 # which is what Amazon KDP's print pipeline needs — tinted/near-black text comes
 # out smudgy and hard to read on paper.
 #
-# `extends` chains two parents: our own `fitzpatrick` theme, then the bundled
+# `extends` chains two parents: our own `patty` theme, then the bundled
 # `default-for-print` (grayscale links, print-friendly tweaks).
 # Later entries override earlier.
 #
-# Build it in prepress mode:  make kdp THEME=fitzpatrick
+# Build it in prepress mode:  make kdp THEME=patty
 # (adds -a media=prepress -a rouge-style=bw)
 # =============================================================================
 extends:
-  - fitzpatrick
+  - patty
   - default-for-print
 
 # Pure black body text (must be quoted for YAML to see a hex string, not integer 0).

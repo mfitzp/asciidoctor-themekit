@@ -109,12 +109,12 @@ themekit/
 ├── test/
 │   ├── body.adoc            # the shared feature content (one copy)
 │   ├── master.adoc          # default header + attributes + include body (most themes)
-│   ├── fitzpatrick.adoc     # per-theme variant (e.g. :!chapter-signifier:)
+│   ├── patty.adoc           # per-theme variant (e.g. :!chapter-signifier:)
 │   └── images/              # cover + sample figures (SVG)
 ├── themes/
 │   ├── _template/           # scaffold to copy for a new theme
 │   ├── classic/             # worked example (6x9 serif book theme) + classic-kdp
-│   └── fitzpatrick/         # custom theme w/ bundled fonts + fitzpatrick-kdp
+│   └── patty/               # custom theme w/ bundled fonts + patty-kdp
 ├── scripts/                 # package.rb, new_theme.rb (called by the Makefile)
 ├── Makefile
 └── Gemfile
@@ -151,8 +151,8 @@ When a theme needs different *document* settings (not styling), add
 `test/<theme>.adoc`. The Makefile uses it automatically for
 `make build`/`make kdp THEME=<theme>`, falling back to `test/master.adoc`.
 
-Example — `test/fitzpatrick.adoc` disables the chapter signifier so chapter
-titles are just the number ("1"), matching how the Fitzpatrick theme is
+Example — `test/patty.adoc` disables the chapter signifier so chapter
+titles are just the number ("1"), matching how the Patty theme is
 published. Theme-specific attributes go at the **bottom** of the header so
 they stand out from the common set:
 

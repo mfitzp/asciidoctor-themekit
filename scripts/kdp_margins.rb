@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Calculate Amazon KDP's minimum paperback interior margins locally, so you
-# don't have to render -> upload -> get rejected -> re-render to find them.
+# don't have to do the render -> upload -> get rejected -> re-render dance.
 #
 #   ruby scripts/kdp_margins.rb --pages 240
 #   ruby scripts/kdp_margins.rb --pages 240 --trim 6x9 --paper cream --bleed
@@ -9,7 +9,7 @@
 #
 # Numbers are transcribed from KDP's "Set Trim Size, Bleed, and Margins" and
 # "Create a Paperback Cover" help pages (as of 2026-11). KDP can change these;
-# treat this as a fast local sanity check, not a guarantee of acceptance.
+# so treat this script as a quick sanity check, not a guarantee.
 #
 # IMPORTANT: the inside (gutter) margin is driven ONLY by final page count —
 # not paper weight/thickness. Paper type (white/cream/color) instead changes:
@@ -18,6 +18,8 @@
 # Because margin size changes text reflow -> changes page count -> can shift
 # which bracket you're in, re-run this with the NEW page count after any
 # margin or trim change, and iterate until the page count stabilizes.
+#
+# Yes, I know, this is awful. But it's better than the alternative.
 
 require "optparse"
 

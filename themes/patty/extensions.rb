@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-# Fitzpatrick extended converter for Asciidoctor PDF
+# Patty extended converter for Asciidoctor PDF
 # =============================================================================
 # Page-positioning / rendering logic the YAML theme cannot express. Loaded via:
-#   asciidoctor-pdf -r ./themes/fitzpatrick/extensions.rb ...
-# (wired up automatically by `make build THEME=fitzpatrick` and `make kdp`).
+#   asciidoctor-pdf -r ./themes/patty/extensions.rb ...
+# (wired up automatically by `make build THEME=patty` and `make kdp`).
 #
 # IMPORTANT: only ONE converter may be registered for 'pdf' — a second
 # `register_for 'pdf'` silently replaces the first. All customisations below
@@ -89,7 +89,7 @@ module ThemekitTheme
       word = label ? label.delete_prefix("Part ") : title
 
       if name
-        word_size = fitzpatrick_fit_size word, max_size: 90, min_size: 32, max_width: bounds.width
+        word_size = patty_fit_size word, max_size: 90, min_size: 32, max_width: bounds.width
         ink_heading word, (opts.merge size: word_size, align: :right, color: "DDDDDD", margin_bottom: 0)
         ink_heading name, (opts.merge align: :right, margin_top: 0)
       else
@@ -103,7 +103,7 @@ module ThemekitTheme
     # `text` renders no wider than max_width, measured in the current heading
     # font. Falls back to min_size if even that doesn't fit (won't happen for
     # any realistic part-number word on a 6in page).
-    def fitzpatrick_fit_size text, max_size:, min_size:, max_width:
+    def patty_fit_size text, max_size:, min_size:, max_width:
       size = max_size
       theme_font :heading do
         size -= 2 while size > min_size && (rendered_width_of_string text, size: size) > max_width

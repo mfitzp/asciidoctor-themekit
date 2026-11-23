@@ -104,7 +104,7 @@ Each has `<name>-theme.yml` (screen) + `<name>-kdp-theme.yml` (print) +
 only Asciidoctor PDF's built-in fonts.
 
 - **classic** — 6x9 serif book, built-in fonts only. Original/reference theme.
-- **fitzpatrick** — Martin's own; Crimson Pro + Montserrat + Source Code Pro.
+- **patty** — Martin's own; Crimson Pro + Montserrat + Source Code Pro.
   Ships with `:!chapter-signifier:` (bare-number chapter titles).
 - **pragma** — Pragmatic Bookshelf feel; Source Serif 4 + Inter + JetBrains
   Mono; brick-red; large roman serif (Cardo) + full-measure grey rule.
