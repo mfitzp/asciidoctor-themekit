@@ -1,18 +1,17 @@
 # Asciidoctor Themekit
 
 A kit for building, testing, and packaging themes for
-[Asciidoctor PDF](https://docs.asciidoctor.org/pdf-converter/latest/) — aimed at
-publishing **paperback books** and **digital PDFs**.
+[Asciidoctor PDF](https://docs.asciidoctor.org/pdf-converter/latest/)
+particularly aimed at publishing **paperback books** and **digital PDFs**.
 
 It gives you:
 
-1. **A comprehensive test document** (`test/master.adoc`) that exercises every
-   AsciiDoc feature relevant to PDF output. Rendering it is a full visual
-   regression surface for any theme.
+1. **A comprehensive test document** (`test/master.adoc`) that uses every
+   AsciiDoc feature relevant to PDF output. This is used as a build test and regression test for newly developed themes.
 2. **A theme authoring structure** (`themes/<name>/`) where each theme is a
    self-contained, zippable folder — a YAML theme file, an `extensions.rb`
-   extended converter, and any custom fonts.
-3. **A Makefile** to render, package, and scaffold themes.
+   extended converter, and custom fonts.
+3. **A Makefile** to render and package themes.
 
 ## Requirements
 
@@ -29,11 +28,11 @@ It gives you:
   [Git for Windows](https://gitforwindows.org/) / MSYS2, or run the underlying
   `asciidoctor-pdf` / `ruby` commands directly; see the `Makefile` recipes.)
 
-### Building on WSL (canonical build environment)
+### Building on Ubuntu
 
-The reference builds are produced on **WSL Ubuntu** with **Ruby 3.2.3 via rbenv**.
+The reference builds are produced on **Ubuntu** with **Ruby 3.2.3 via rbenv**.
 The committed `Gemfile.lock` is pinned to the `x86_64-linux` platform for that
-setup, so builds are reproducible there. From a normal interactive WSL shell:
+setup, so builds are reproducible there. From an Ubuntu shell:
 
 ```sh
 cd ~/repos/asciidoctor-themekit
@@ -44,9 +43,6 @@ make build THEME=classic
 GNU Make 4.3 and rbenv Ruby 3.2.3 are already present; `bundle install` adds the
 locked gems. The `make` recipes call `asciidoctor-pdf` / `ruby` directly (not
 `bundle exec`); rbenv's shims resolve them to the versions installed above.
-
-> Note: an old `/usr/local/bin/asciidoctor-pdf` binstub (from a long-removed Ruby)
-> is harmlessly shadowed by rbenv's shims, which always come first on PATH.
 
 ### Optional features
 
@@ -70,7 +66,7 @@ make clean                    # remove out/
 
 ### Print / KDP variants
 
-A theme may ship a print variant named `<theme>-kdp-theme.yml` that `extends` the
+Each theme can ship a print variant named `<theme>-kdp-theme.yml` that `extends` the
 screen theme plus the bundled `default-for-print`, forcing pure-black body text on
 a white page (Amazon KDP prints tinted/near-black text smudgy and hard to read).
 
@@ -141,11 +137,9 @@ Start from `themes/_template/`, both files are documented skeletons. Run
 
 ### Per-theme test documents
 
-Every test doc `include::`s the **same shared content** (`test/body.adoc`), so a
-fix to the test book applies to all themes — no content duplication. Each doc
-carries its **own full header** (title + attributes), which is deliberate: the
+Every test doc `include::`s the same complete test content (`test/body.adoc`). Each doc has it's own header (title + attributes). This
 header doubles as a copy-paste starting point for a reader's own `book.adoc`, so
-it needs to be complete and self-contained, not assembled from shared partials.
+it needs to be complete and self-contained.
 
 When a theme needs different *document* settings (not styling), add
 `test/<theme>.adoc`. The Makefile uses it automatically for
@@ -203,6 +197,4 @@ Run `ruby scripts/kdp_margins.rb --help` for all options.
 
 ## Packaging for distribution
 
-`make package THEME=<name>` produces `out/<name>.zip` containing the theme folder,
-ready to sell or share. Font licensing is your responsibility — only bundle fonts
-you have the right to redistribute.
+`make package THEME=<name>` produces `out/<name>.zip` containing the theme folder, ready distribute. Font licensing is your responsibility — only bundle fonts you have the right to redistribute.
